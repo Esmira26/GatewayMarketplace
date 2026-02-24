@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+
+  app:
+    build: .
+    container_name: gateway-app
+    ports:
+      - "9000:8080"
+    depends_on:
+      postgres:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

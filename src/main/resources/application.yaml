@@ -36,3 +36,15 @@ spring:
                 - Path=/api/auth/**
               filters:
                 - AddRequestHeader=X-Gateway-Request, auth-service
+
+jwt:
+  secret: ${JWT_SECRET:c2F2ZWRjb250YWlucm93bGlrZWRpZGJvdHRsZXNlZWR3ZWF0aGVyYmFyZXN3YW1uYXQ=}
+
+
+product:
+  service:
+    url: "http://localhost:8081/api/products"
+
+order:
+  service:
+    url: "http://localhost:8082/api/orders"

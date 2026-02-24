@@ -1,0 +1,31 @@
+type Product{
+    id: ID!
+    name: String
+    description: String
+    price: Float
+    stock: Int
+    status: String
+}
+
+type Order{
+    id: ID
+    customerId: ID
+    status: String
+    totalAmount: Float
+    createdAt: String
+    items: [OrderItem]
+}
+
+type OrderItem{
+    id:ID!
+    productId: ID
+    productName: String
+    quantity: Int
+    price: Float
+    totalPrice: Float
+}
+
+type Query{
+    findAll: [Product]
+    findById(id:ID!): Order
+}
